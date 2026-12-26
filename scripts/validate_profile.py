@@ -3,6 +3,8 @@
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
+import base64
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -74,12 +76,28 @@ def main():
             errors.append(name+': '+type(error).__name__)
     if not documents:
         errors.append('No SVG documents found')
-    profile=documents.get('profile.svg')
-    if profile is None or not any(e.get('id')=='linkedin-architecture' for e in profile.iter()):
-        errors.append('profile.svg: LinkedIn architecture missing')
-    if profile is not None and any(e.get('data-concept') in ('youtube','crypto') for e in profile.iter()):
-        errors.append('profile.svg: retired concept remains')
+    for filename in ('profile.svg', 'profile-mobile.svg'):
+        doc=documents.get(filename)
+        if doc is None:
+            errors.append(filename+': TradeOps preview missing')
+            continue
+        sources=[e.get('href','') for e in doc.iter() if e.get('id')=='master']
+        if len(sources)!=1 or not sources[0].startswith('data:image/png;base64,'):
+            errors.append(filename+': expected one self-contained poster')
+        else:
+            original=base64.b64decode(sources[0].split(',',1)[1], validate=True)
+            if hashlib.sha256(original).hexdigest()!='3c376894a814fc794f6193aecd2ab28fd6e8dd4c91824c22fb83915f3183bf25':
+                errors.append(filename+': unexpected poster')
+        if not all(s in ''.join(doc.itertext()) for s in ('TradeOps AI','@keyframes','prefers-reduced-motion')):
+            errors.append(filename+': missing TradeOps motion or reduced-motion mode')
 
+    for name in ('expertise.svg','expertise-mobile.svg'):
+        doc=documents.get(name)
+        areas=[] if doc is None else [e.get('data-area') for e in doc.iter() if e.get('data-area')]
+        if areas!=['AI / ML Engineering','Agentic AI Engineering']:
+            errors.append(name+': expected the two engineering areas in reading order')
+
+    # The older, standalone evidence charts have their own source and privacy checks.
     metrics=json.loads((ROOT/'config/skill-evidence.json').read_text(encoding='utf-8'))
     charts={chart['key']:chart for chart in metrics['charts']}
     if set(charts)!=SOURCE_KEYS or len(metrics['charts'])!=len(SOURCE_KEYS):
@@ -208,15 +226,18 @@ def main():
                 errors.append('README.md: missing or out-of-root reference '+ref)
         if re.search(r'<script|<iframe|\bstyle=|\bonclick=',body,re.I):
             errors.append('README contains unsupported active HTML')
-        if 'assets/profile.svg' not in body:
-            errors.append('README lacks profile artwork')
+        for ref in ('assets/profile.svg','assets/profile-mobile.svg','assets/career.svg',
+                    'assets/career-mobile.svg','assets/expertise.svg','assets/expertise-mobile.svg',
+                    'https://jyotheshkar.github.io/TradeOps-AI/'):
+            if ref not in body:
+                errors.append('README lacks '+ref)
+        if 'LinkedIn Agent Concept Architecture' in body or 'assets/skills.svg' in body:
+            errors.append('README still uses superseded profile content')
     if errors:
         print('\n'.join(errors),file=sys.stderr)
         raise SystemExit(1)
-    print(f'Validated {len(documents)} SVGs, four-section layout and evidence proportions, private-data boundaries and README references.')
+    print(f'Validated {len(documents)} SVGs, TradeOps previews, two skill areas, historical charts, private-data boundaries and README references.')
 
 
 if __name__=='__main__':
     main()
-
-

@@ -1,7 +1,11 @@
-<picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/profile-mobile.svg" />
-  <img src="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/profile.svg" width="100%" alt="LinkedIn Agent Concept Architecture — Agentic AI System Engineering. ChatGPT coordinates LinkedIn discovery, GitHub project evidence, Atlas knowledge and Gmail history. Verified materials move through Google Drive to application and outreach routes; receipts converge in Atlas and Google Sheets, then the dashboard and learning checkpoints. Moving blue dots illustrate the architecture." />
-</picture>
+[**Play the TradeOps AI walkthrough ↗**](https://jyotheshkar.github.io/TradeOps-AI/) &nbsp; · &nbsp; [Project repository](https://github.com/jyotheshkar/TradeOps-AI) &nbsp; · &nbsp; [Full-resolution diagram](https://raw.githubusercontent.com/jyotheshkar/TradeOps-AI/main/docs/Current_System_Design_Architecture.png)
+
+<a href="https://jyotheshkar.github.io/TradeOps-AI/">
+  <picture>
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/profile-mobile.svg?v=tradeops-02" />
+    <img src="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/profile.svg?v=tradeops-02" width="100%" alt="TradeOps AI · Current System Design Architecture. A simulated £850,000 trade has a fund mismatch. Four read-only checks collect evidence before analyst review. Open the interactive Three.js walkthrough." />
+  </picture>
+</a>
 
 <picture>
   <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/career-mobile.svg" />
@@ -9,8 +13,6 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/skills-mobile.svg" />
-  <img src="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/skills.svg" width="100%" alt="Professional Skills. One GitHub-style box with four sections: Languages, Libraries and Frameworks at top left, AWS Cloud Skills at top right, AI/ML Engineering at bottom left, and Agentic AI Engineering at bottom right. The first section features eight key libraries and a grey Others entry. Stacked bars and dot legends show combined repository evidence shares; AWS services are shown individually from repository evidence; non-AWS cloud and deployment tooling is grouped under grey Others. Cloud evidence includes project configuration, AWS labs and architecture learning." />
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/expertise-mobile.svg" />
+  <img src="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/expertise.svg" width="100%" alt="AI / ML Engineering — Python, SQL, pandas, PyTorch, TensorFlow, NLP, RLHF, LLM evaluation, red and blue teaming. Agentic AI Engineering — LangChain, LangGraph, Pydantic, RAG, tool calling, human approvals, FastAPI, LangSmith and Docker." />
 </picture>
-
-

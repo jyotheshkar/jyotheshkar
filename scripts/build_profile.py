@@ -1,24 +1,16 @@
 #!/usr/bin/env python3
-"""Build self-contained desktop/mobile GitHub profile images."""
+"""Rebuild the career artwork without touching the TradeOps previews."""
 from pathlib import Path
 from html import escape
 import base64
-import json
 import xml.etree.ElementTree as ET
-import network_section as network
 import career_section as career
-from import_brand_icons import symbol_content
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_icons():
-    icons = json.loads((ROOT / 'assets/brands/icons.json').read_text(encoding='utf-8'))
-    for key in ('linkedin', 'googlesheets'):
-        original = ET.fromstring((ROOT / f'assets/brands/{key}-original.svg').read_text(encoding='utf-8'))
-        if not original.get('viewBox'):
-            original.set('viewBox', f'0 0 {original.get("width")} {original.get("height")}')
-        icons[key] = symbol_content(key, ET.tostring(original, encoding='unicode'))
+    icons = {}
     amazon = base64.b64encode((ROOT / 'assets/brands/amazon-original.png').read_bytes()).decode('ascii')
     icons['amazon'] = {'viewBox': '0 0 6110 2047', 'inner': f'<image width="6110" height="2047" href="data:image/png;base64,{amazon}"/>'}
     keele = base64.b64encode((ROOT / 'assets/brands/keele-selected.png').read_bytes()).decode('ascii')
@@ -43,7 +35,7 @@ def heading(mobile=False):
 
 
 def career_shell(width, height):
-    """Share the LinkedIn architecture's dark canvas and restrained blue rule."""
+    """Use a dark canvas and a restrained blue rule."""
     return ('<defs><pattern id="career-dots" width="25" height="25" patternUnits="userSpaceOnUse">'
             '<circle cx="1" cy="1" r=".7" fill="#3d444d" opacity=".45"/></pattern>'
             '<linearGradient id="career-rule"><stop stop-color="#4493f8" stop-opacity=".8"/>'
@@ -54,34 +46,14 @@ def career_shell(width, height):
 
 def build():
     icons = load_icons()
-    network_keys = {'openai', 'linkedin', 'github', 'gmail', 'googledrive', 'googlesheets'}
     outputs = {
-        'profile.svg': document(network.WIDTH, network.HEIGHT, 'LinkedIn Agent Concept Architecture — Agentic AI System Engineering', network.render_network(icons), icons, network_keys),
-        'profile-mobile.svg': document(network.MOBILE_WIDTH, network.MOBILE_HEIGHT, 'LinkedIn Agent Concept Architecture — connected workflow architecture', network.render_network_mobile(icons), icons, network_keys),
         'career.svg': document(career.WIDTH, career.HEIGHT + 194, 'Experience / Education', career_shell(career.WIDTH, career.HEIGHT + 194) + heading() + '<g transform="translate(0 194)">' + career.render_career(icons) + '</g>', icons, {'amazon', 'keele'}),
         'career-mobile.svg': document(career.MOBILE_WIDTH, career.MOBILE_HEIGHT + 194, 'Experience / Education', career_shell(career.MOBILE_WIDTH, career.MOBILE_HEIGHT + 194) + heading(True) + '<g transform="translate(0 194)">' + career.render_career_mobile(icons) + '</g>', icons, {'amazon', 'keele'}),
     }
     for name, content in outputs.items():
         (ROOT / 'assets' / name).write_text(content, encoding='utf-8', newline='\n')
-    manifest = {
-        'purpose': 'Installed LinkedIn plugin architecture, with illustrative branch-and-converge motion.',
-        'architecture_source_version': network.SOURCE_VERSION,
-        'providers': sorted(network_keys),
-        'responsive_assets': list(outputs),
-        'icon_sources': {
-            'linkedin': 'https://github.com/devicons/devicon/blob/master/icons/linkedin/linkedin-original.svg',
-            'googlesheets': 'https://github.com/walkxcode/dashboard-icons/blob/main/svg/google-sheets.svg',
-            'keele': 'https://keelegreece.gr/wp-content/uploads/2025/08/ICON-NPPE2025-LOGO-KEELE-512x512-1.png',
-            'amazon': 'https://assets.aboutamazon.com/2e/d7/ac71f1f344c39f8949f48fc89e71/amazon-logo-squid-ink-smile-orange.png',
-        },
-        'color_treatment': 'Original provider logo colours. Transparent career and skills card backgrounds with subtle borders and blue accents on a shared dark canvas. Opaque white Amazon logo plate.',
-        'motion': 'Illustrative SVG motion only; not live execution status. Reduced-motion preference supported.',
-        'source_rebuild': 'python scripts/import_brand_icons.py; python scripts/build_profile.py',
-    }
-    (ROOT / 'assets/profile-icon-sources.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
-    print('Built desktop/mobile architecture and matching dark career artwork.')
+    print('Built desktop and mobile career artwork. TradeOps exports are maintained in the project repository.')
 
 
 if __name__ == '__main__':
     build()
-

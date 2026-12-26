@@ -1,27 +1,22 @@
 {
-  "purpose": "Installed LinkedIn plugin architecture, with illustrative branch-and-converge motion.",
-  "architecture_source_version": "1.3.19",
-  "providers": [
-    "github",
-    "gmail",
-    "googledrive",
-    "googlesheets",
-    "linkedin",
-    "openai"
-  ],
+  "purpose": "TradeOps AI system design, experience and education, and two engineering skill areas.",
+  "architecture_source": "https://github.com/jyotheshkar/TradeOps-AI",
+  "architecture_exports": {
+    "profile.svg": "docs/architecture.svg",
+    "profile-mobile.svg": "docs/architecture-mobile.svg"
+  },
   "responsive_assets": [
     "profile.svg",
     "profile-mobile.svg",
     "career.svg",
-    "career-mobile.svg"
+    "career-mobile.svg",
+    "expertise.svg",
+    "expertise-mobile.svg"
   ],
   "icon_sources": {
-    "linkedin": "https://github.com/devicons/devicon/blob/master/icons/linkedin/linkedin-original.svg",
-    "googlesheets": "https://github.com/walkxcode/dashboard-icons/blob/main/svg/google-sheets.svg",
     "keele": "https://keelegreece.gr/wp-content/uploads/2025/08/ICON-NPPE2025-LOGO-KEELE-512x512-1.png",
     "amazon": "https://assets.aboutamazon.com/2e/d7/ac71f1f344c39f8949f48fc89e71/amazon-logo-squid-ink-smile-orange.png"
   },
-  "color_treatment": "Original provider logo colours. Transparent career and skills card backgrounds with subtle borders and blue accents on a shared dark canvas. Opaque white Amazon logo plate.",
-  "motion": "Illustrative SVG motion only; not live execution status. Reduced-motion preference supported.",
-  "source_rebuild": "python scripts/import_brand_icons.py; python scripts/build_profile.py"
+  "motion": "Illustrative Three.js path exports. The SVGs respect reduced motion.",
+  "source_rebuild": "See docs/profile-maintenance.md"
 }

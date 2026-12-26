@@ -36,8 +36,7 @@ jobs:
           python3 scripts/import_brand_icons.py
           python3 scripts/build_profile.py
           python3 scripts/build_skill_circles.py
+          node scripts/build_expertise.mjs
           git diff --exit-code -- assets/brands/icons.json assets/profile-icon-sources.json assets/*.svg
       - name: Validate profile assets and links
         run: python3 scripts/validate_profile.py
-
-
