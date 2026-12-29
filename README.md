@@ -13,6 +13,6 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/expertise-mobile.svg" />
-  <img src="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/expertise.svg" width="100%" alt="AI / ML Engineering — Python, SQL, pandas, PyTorch, TensorFlow, NLP, RLHF, LLM evaluation, red and blue teaming. Agentic AI Engineering — LangChain, LangGraph, Pydantic, RAG, tool calling, human approvals, FastAPI, LangSmith and Docker." />
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/expertise-mobile.svg?v=glass-01" />
+  <img src="https://raw.githubusercontent.com/jyotheshkar/jyotheshkar/main/assets/expertise.svg?v=glass-01" width="100%" alt="AI / ML Engineering. Model evaluation with RLHF, multimodal evaluation and LLM judges. AI safety covers red and blue teaming, adversarial testing, hallucination and bias assessment. Python, SQL, pandas, SQLite, PyTorch, TensorFlow, Keras, LSTM and NLP. Agentic AI Engineering. LangGraph, LangChain and Pydantic for orchestration. Tool calling, structured outputs and human review. Retrieval with RAG, Qdrant, FAISS and FastEmbed. FastAPI, REST APIs and pytest. Portfolio work with LangSmith and Docker." />
 </picture>

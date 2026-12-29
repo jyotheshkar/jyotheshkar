@@ -1,49 +1,93 @@
-// Two editorial skills panels. No inferred or self-rated proficiency scores.
-import {writeFileSync} from 'node:fs';
+// Match the geometry and type scale of the Experience / Education panels.
+import {readFileSync, writeFileSync} from 'node:fs';
 
-const blocks=[
-  {title:'AI / ML Engineering',accent:'#80bcff',icon:'<path d="M6 33L17 21L27 27L42 9M31 9H42V20M6 9V40H43"/>',
-   rows:[
-     ['Data and programming','Python, SQL, pandas and SQLite'],
-     ['Machine learning','PyTorch, TensorFlow, Keras, LSTM and NLP'],
-     ['Model evaluation','RLHF, multimodal evaluation and LLM judges'],
-     ['AI safety','Red and blue teaming, adversarial testing,','hallucination and bias assessment'],
-   ]},
-  {title:'Agentic AI Engineering',accent:'#5bdfbd',icon:'<circle cx="24" cy="8" r="5"/><circle cx="9" cy="37" r="5"/><circle cx="39" cy="37" r="5"/><path d="M21 13L11 32M27 13L37 32M14 37H34M24 14V24"/><circle cx="24" cy="25" r="2"/>',
-   rows:[
-     ['Orchestration','LangGraph, LangChain and Pydantic'],
-     ['Retrieval','RAG, Qdrant, FAISS and FastEmbed'],
-     ['Tool use and control','Tool calling, structured outputs and human review'],
-     ['APIs and observability','FastAPI, REST APIs and pytest','Portfolio work with LangSmith and Docker'],
-   ]},
+const assets = new URL('../assets/', import.meta.url);
+const artwork = readFileSync(new URL('engineering.jpg', assets)).toString('base64');
+const areas = [
+  {
+    title: 'AI / ML Engineering',
+    focus: 'Model evaluation',
+    methods: 'RLHF · Multimodal evaluation · LLM judges',
+    practice: 'AI safety',
+    examples: ['Red and blue teaming', 'Adversarial testing', 'Hallucination and bias assessment'],
+    skills: [
+      ['Data and programming', 'Python, SQL, pandas and SQLite'],
+      ['Machine learning', 'PyTorch, TensorFlow, Keras, LSTM and NLP'],
+    ],
+  },
+  {
+    title: 'Agentic AI Engineering',
+    focus: 'Orchestration',
+    methods: 'LangGraph · LangChain · Pydantic',
+    practice: 'Tool use and control',
+    examples: ['Tool calling', 'Structured outputs', 'Human review of agent actions'],
+    skills: [
+      ['Retrieval', 'RAG, Qdrant, FAISS and FastEmbed'],
+      ['APIs and observability', 'FastAPI, REST APIs and pytest', 'Portfolio work with LangSmith and Docker'],
+    ],
+  },
 ];
-const sans='Arial, Helvetica, sans-serif';
-function text(x,y,content,size,colour='#e5edf7',weight=400,mono=false) {
-  return '<text x="'+x+'" y="'+y+'" font-family="'+(mono?'Consolas, monospace':sans)+'" font-size="'+size+'" fill="'+colour+'" font-weight="'+weight+'">'+content+'</text>';
+
+const sans = 'Arial,Helvetica,sans-serif';
+const mono = 'ui-monospace,Consolas,monospace';
+const white = '#f0f6fc';
+const muted = '#c9d1d9';
+function text(x, y, value, size, fill = muted, weight = 400, font = sans) {
+  const label = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+  return `<text x="${x}" y="${y}" fill="${fill}" font-family="${font}" font-size="${size}" font-weight="${weight}">${label}</text>`;
 }
-function panel(block,x,y) {
-  const {title,accent,icon,rows}=block;
-  let svg='<g data-area="'+title+'" transform="translate('+x+' '+y+')">';
-  svg+='<rect width="640" height="575" rx="18" fill="#0e1723" stroke="#33465d" stroke-width="1.7"/>';
-  svg+='<g transform="translate(30 29)" stroke="'+accent+'" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">'+icon+'</g>';
-  svg+=text(96,63,title,32,'#f4f8ff',700);
-  rows.forEach(([label,first,second],i)=>{
-    const top=102+i*107;
-    svg+='<path d="M34 '+top+'H606" stroke="#263a4e" stroke-width="1.4"/>';
-    svg+=text(34,top+39,label.toUpperCase(),20,accent,600,true);
-    svg+=text(34,top+76,first,24);
-    if(second)svg+=text(34,top+111,second,24);
+
+function panel(area, index, mobile) {
+  const x = index && !mobile ? 714 : 24;
+  const y = index && mobile ? 878 : 218;
+  const lines = [
+    `<g data-area="${area.title}" transform="translate(${x} ${y})">`,
+    '<rect width="662" height="612" rx="15" fill="none" stroke="#334253" stroke-width="1.35"/>',
+    '<path d="M20 0h42" stroke="#4493f8" stroke-width="2" opacity=".8"/>',
+    // Each half of the artwork contains one square illustration.
+    '<rect x="26" y="31" width="104" height="100" rx="12" fill="#fff"/>',
+    '<g clip-path="url(#tile)">',
+    `<use href="#art" x="${32 - index * 92}" y="35"/>`,
+    '</g>',
+    text(146, 59, area.title, 27, white, 700),
+    text(146, 98, area.focus, 22, white, 600),
+    text(146, 133, area.methods, 18, '#a9b8c9', 400, mono),
+    text(32, 193, area.practice, 25, '#79c0ff', 700),
+  ];
+  area.examples.forEach((value, i) => {
+    const baseline = 235 + i * 38;
+    lines.push(`<circle cx="38" cy="${baseline - 7}" r="3" fill="#4493f8"/>`,
+      text(54, baseline, value, 21));
   });
-  return svg+'</g>';
+  lines.push('<path d="M32 350H630" stroke="#3d444d" stroke-opacity=".65"/>');
+  area.skills.forEach(([label, ...details], i) => {
+    const top = 396 + i * 110;
+    lines.push(text(32, top, label.toUpperCase(), 18, '#91a9c3', 400, mono));
+    details.forEach((value, j) => lines.push(text(32, top + 38 + j * 32, value, 22)));
+  });
+  return lines.concat('</g>').join('\n');
 }
-for(const mobile of [false,true]){
-  const width=mobile?700:1400,height=mobile?1334:742;
-  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'" role="img" aria-labelledby="skills"><title id="skills">Engineering skills</title>';
-  svg+='<defs><pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#3d444d" opacity=".45"/></pattern></defs>';
-  svg+='<rect width="100%" height="100%" fill="#0d1117"/><rect width="100%" height="100%" fill="url(#dots)"/>';
-  svg+=text(mobile?30:40,47,'TECHNICAL SKILLS',18,'#91a9c3',400,true);
-  svg+=text(mobile?30:40,99,'Engineering skills',mobile?38:42,'#f0f6fc',700);
-  svg+=panel(blocks[0],mobile?30:40,132)+panel(blocks[1],mobile?30:720,mobile?733:132);
-  const name=mobile?'expertise-mobile.svg':'expertise.svg';
-  writeFileSync(new URL('../assets/'+name,import.meta.url),svg+'</svg>\n');
+
+for (const mobile of [false, true]) {
+  const width = mobile ? 700 : 1400;
+  const height = mobile ? 1514 : 854;
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="skills">`,
+    '<title id="skills">Engineering skills</title>',
+    '<defs>',
+    '<pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#3d444d" opacity=".45"/></pattern>',
+    '<linearGradient id="rule"><stop stop-color="#4493f8" stop-opacity=".8"/><stop offset="1" stop-color="#4493f8" stop-opacity=".05"/></linearGradient>',
+    '<clipPath id="tile"><rect x="32" y="35" width="92" height="92"/></clipPath>',
+    `<image id="art" width="184" height="92" href="data:image/jpeg;base64,${artwork}"/>`,
+    '</defs>',
+    '<rect width="100%" height="100%" fill="#0d1117"/><rect width="100%" height="100%" fill="url(#dots)"/>',
+    text(40, 49, 'TECHNICAL SKILLS', 18, '#91a9c3', 400, 'Consolas,monospace'),
+    text(40, 110, 'Engineering skills', mobile ? 38 : 42, white, 700),
+    text(40, 150, 'How I evaluate models and build AI agents.', 23, '#a9b8c9'),
+    `<path d="M40 178H${width - 40}" stroke="url(#rule)"/>`,
+    ...areas.map((area, i) => panel(area, i, mobile)),
+    '</svg>',
+  ];
+  const filename = mobile ? 'expertise-mobile.svg' : 'expertise.svg';
+  writeFileSync(new URL(filename, assets), svg.join('\n') + '\n');
 }
