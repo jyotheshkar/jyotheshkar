@@ -1,4 +1,6 @@
 // Match the geometry and type scale of the Experience / Education panels.
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
 import {readFileSync, writeFileSync} from 'node:fs';
 
 const assets = new URL('../assets/', import.meta.url);
@@ -6,24 +8,32 @@ const artwork = readFileSync(new URL('engineering.jpg', assets)).toString('base6
 const areas = [
   {
     title: 'AI / ML Engineering',
-    focus: 'Model evaluation',
-    methods: 'RLHF · Multimodal evaluation · LLM judges',
-    practice: 'AI safety',
-    examples: ['Red and blue teaming', 'Adversarial testing', 'Hallucination and bias assessment'],
+    focus: 'Programming and machine learning',
+    methods: 'Python · SQL · PyTorch',
+    practice: 'LLM evaluation and AI safety',
+    examples: [
+      'RLHF and human-in-the-loop (HITL) evaluation',
+      'Multimodal evaluation and LLM-as-judge',
+      'Output validation and failure analysis',
+    ],
     skills: [
-      ['Data and programming', 'Python, SQL, pandas and SQLite'],
-      ['Machine learning', 'PyTorch, TensorFlow, Keras, LSTM and NLP'],
+      ['Red and blue teaming', 'Adversarial testing and prompt injection', 'Hallucination and bias assessment'],
+      ['Software engineering and DevOps', 'FastAPI, REST APIs, Git/GitHub, pytest, Next.js, Agile', 'LangSmith, Docker and AWS Bedrock (portfolio exposure)'],
     ],
   },
   {
     title: 'Agentic AI Engineering',
-    focus: 'Orchestration',
-    methods: 'LangGraph · LangChain · Pydantic',
-    practice: 'Tool use and control',
-    examples: ['Tool calling', 'Structured outputs', 'Human review of agent actions'],
+    focus: 'Multi-agent orchestration',
+    methods: 'LangChain · LangGraph · Pydantic',
+    practice: 'Agent development',
+    examples: [
+      'Agent Plugin Development, Agent Skills and Agent SDKs',
+      'LLM APIs and Model Context Protocol (MCP)',
+      'Context engineering and stateful workflows',
+    ],
     skills: [
-      ['Retrieval', 'RAG, Qdrant, FAISS and FastEmbed'],
-      ['APIs and observability', 'FastAPI, REST APIs and pytest', 'Portfolio work with LangSmith and Docker'],
+      ['Tool use and control', 'Tool/function calling and structured JSON outputs', 'Tool allowlists and human-in-the-loop (HITL) approvals'],
+      ['Retrieval', 'Retrieval-augmented generation (RAG)'],
     ],
   },
 ];
@@ -61,13 +71,16 @@ function panel(area, index, mobile) {
   });
   lines.push('<path d="M32 350H630" stroke="#3d444d" stroke-opacity=".65"/>');
   area.skills.forEach(([label, ...details], i) => {
-    const top = 396 + i * 110;
+    const top = 387 + i * 117;
     lines.push(text(32, top, label.toUpperCase(), 18, '#91a9c3', 400, mono));
-    details.forEach((value, j) => lines.push(text(32, top + 38 + j * 32, value, 22)));
+    details.forEach((value, j) => lines.push(text(32, top + 36 + j * 31, value, 21)));
   });
   return lines.concat('</g>').join('\n');
 }
 
+// When publishing, run node scripts/build_expertise.mjs --png with sharp
+// installed. Raw SVG previews on GitHub can block embedded illustrations.
+const sharp = process.argv.includes('--png') ? createRequire(import.meta.url)('sharp') : null;
 for (const mobile of [false, true]) {
   const width = mobile ? 700 : 1400;
   const height = mobile ? 1514 : 854;
@@ -89,5 +102,13 @@ for (const mobile of [false, true]) {
     '</svg>',
   ];
   const filename = mobile ? 'expertise-mobile.svg' : 'expertise.svg';
-  writeFileSync(new URL(filename, assets), svg.join('\n') + '\n');
+  const source = svg.join('\n') + '\n';
+  writeFileSync(new URL(filename, assets), source);
+  if (sharp) {
+    const digest = createHash('sha256').update(source).digest('hex');
+    const png = await sharp(Buffer.from(source), {density: 144})
+      .withExif({IFD0: {ImageDescription: digest}})
+      .png({compressionLevel: 9}).toBuffer();
+    writeFileSync(new URL(filename.replace('.svg', '.png'), assets), png);
+  }
 }

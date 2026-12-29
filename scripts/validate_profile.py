@@ -97,6 +97,16 @@ def main():
         if areas!=['AI / ML Engineering','Agentic AI Engineering']:
             errors.append(name+': expected the two engineering areas in reading order')
 
+        if doc is not None:
+            png = ROOT / 'assets' / Path(name).with_suffix('.png')
+            data = png.read_bytes() if png.is_file() else b''
+            size = tuple(int.from_bytes(data[i:i+4], 'big') for i in (16, 20))
+            if not data.startswith(b'\x89PNG\r\n\x1a\n') or size != tuple(2 * int(doc.get(k)) for k in ('width', 'height')):
+                errors.append(png.name + ': missing or invalid high-resolution preview')
+            digest = hashlib.sha256((ROOT / 'assets' / name).read_text(encoding='utf-8').encode()).hexdigest()
+            if digest.encode() not in data:
+                errors.append(png.name + ': refresh with node scripts/build_expertise.mjs --png')
+
     # The older, standalone evidence charts have their own source and privacy checks.
     metrics=json.loads((ROOT/'config/skill-evidence.json').read_text(encoding='utf-8'))
     charts={chart['key']:chart for chart in metrics['charts']}
@@ -227,7 +237,7 @@ def main():
         if re.search(r'<script|<iframe|\bstyle=|\bonclick=',body,re.I):
             errors.append('README contains unsupported active HTML')
         for ref in ('assets/profile.svg','assets/profile-mobile.svg','assets/career.svg',
-                    'assets/career-mobile.svg','assets/expertise.svg','assets/expertise-mobile.svg',
+                    'assets/career-mobile.svg','assets/expertise.png','assets/expertise-mobile.png',
                     'https://jyotheshkar.github.io/TradeOps-AI/'):
             if ref not in body:
                 errors.append('README lacks '+ref)

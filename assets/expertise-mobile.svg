@@ -19,20 +19,22 @@
 <use href="#art" x="32" y="35"/>
 </g>
 <text x="146" y="59" fill="#f0f6fc" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700">AI / ML Engineering</text>
-<text x="146" y="98" fill="#f0f6fc" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600">Model evaluation</text>
-<text x="146" y="133" fill="#a9b8c9" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">RLHF · Multimodal evaluation · LLM judges</text>
-<text x="32" y="193" fill="#79c0ff" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700">AI safety</text>
+<text x="146" y="98" fill="#f0f6fc" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600">Programming and machine learning</text>
+<text x="146" y="133" fill="#a9b8c9" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">Python · SQL · PyTorch</text>
+<text x="32" y="193" fill="#79c0ff" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700">LLM evaluation and AI safety</text>
 <circle cx="38" cy="228" r="3" fill="#4493f8"/>
-<text x="54" y="235" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Red and blue teaming</text>
+<text x="54" y="235" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">RLHF and human-in-the-loop (HITL) evaluation</text>
 <circle cx="38" cy="266" r="3" fill="#4493f8"/>
-<text x="54" y="273" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Adversarial testing</text>
+<text x="54" y="273" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Multimodal evaluation and LLM-as-judge</text>
 <circle cx="38" cy="304" r="3" fill="#4493f8"/>
-<text x="54" y="311" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Hallucination and bias assessment</text>
+<text x="54" y="311" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Output validation and failure analysis</text>
 <path d="M32 350H630" stroke="#3d444d" stroke-opacity=".65"/>
-<text x="32" y="396" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">DATA AND PROGRAMMING</text>
-<text x="32" y="434" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400">Python, SQL, pandas and SQLite</text>
-<text x="32" y="506" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">MACHINE LEARNING</text>
-<text x="32" y="544" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400">PyTorch, TensorFlow, Keras, LSTM and NLP</text>
+<text x="32" y="387" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">RED AND BLUE TEAMING</text>
+<text x="32" y="423" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Adversarial testing and prompt injection</text>
+<text x="32" y="454" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Hallucination and bias assessment</text>
+<text x="32" y="504" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">SOFTWARE ENGINEERING AND DEVOPS</text>
+<text x="32" y="540" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">FastAPI, REST APIs, Git/GitHub, pytest, Next.js, Agile</text>
+<text x="32" y="571" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">LangSmith, Docker and AWS Bedrock (portfolio exposure)</text>
 </g>
 <g data-area="Agentic AI Engineering" transform="translate(24 878)">
 <rect width="662" height="612" rx="15" fill="none" stroke="#334253" stroke-width="1.35"/>
@@ -42,20 +44,20 @@
 <use href="#art" x="-60" y="35"/>
 </g>
 <text x="146" y="59" fill="#f0f6fc" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700">Agentic AI Engineering</text>
-<text x="146" y="98" fill="#f0f6fc" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600">Orchestration</text>
-<text x="146" y="133" fill="#a9b8c9" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">LangGraph · LangChain · Pydantic</text>
-<text x="32" y="193" fill="#79c0ff" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700">Tool use and control</text>
+<text x="146" y="98" fill="#f0f6fc" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600">Multi-agent orchestration</text>
+<text x="146" y="133" fill="#a9b8c9" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">LangChain · LangGraph · Pydantic</text>
+<text x="32" y="193" fill="#79c0ff" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700">Agent development</text>
 <circle cx="38" cy="228" r="3" fill="#4493f8"/>
-<text x="54" y="235" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Tool calling</text>
+<text x="54" y="235" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Agent Plugin Development, Agent Skills and Agent SDKs</text>
 <circle cx="38" cy="266" r="3" fill="#4493f8"/>
-<text x="54" y="273" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Structured outputs</text>
+<text x="54" y="273" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">LLM APIs and Model Context Protocol (MCP)</text>
 <circle cx="38" cy="304" r="3" fill="#4493f8"/>
-<text x="54" y="311" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Human review of agent actions</text>
+<text x="54" y="311" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Context engineering and stateful workflows</text>
 <path d="M32 350H630" stroke="#3d444d" stroke-opacity=".65"/>
-<text x="32" y="396" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">RETRIEVAL</text>
-<text x="32" y="434" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400">RAG, Qdrant, FAISS and FastEmbed</text>
-<text x="32" y="506" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">APIS AND OBSERVABILITY</text>
-<text x="32" y="544" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400">FastAPI, REST APIs and pytest</text>
-<text x="32" y="576" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400">Portfolio work with LangSmith and Docker</text>
+<text x="32" y="387" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">TOOL USE AND CONTROL</text>
+<text x="32" y="423" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Tool/function calling and structured JSON outputs</text>
+<text x="32" y="454" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Tool allowlists and human-in-the-loop (HITL) approvals</text>
+<text x="32" y="504" fill="#91a9c3" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="400">RETRIEVAL</text>
+<text x="32" y="540" fill="#c9d1d9" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400">Retrieval-augmented generation (RAG)</text>
 </g>
 </svg>
